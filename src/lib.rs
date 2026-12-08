@@ -112,7 +112,7 @@ mod tests {
     fn implementations_are_shareable_across_threads() {
         use std::sync::Arc;
         let counter = Arc::new(Counter::default());
-        let instrumentation: Arc<dyn Instrumentation> = counter.clone();
+        let instrumentation: Arc<dyn Instrumentation> = Arc::<Counter>::clone(&counter);
         let worker = std::thread::spawn(move || {
             instrumentation.record_retry("worker.op", 1);
         });

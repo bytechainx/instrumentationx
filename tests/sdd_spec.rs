@@ -5,12 +5,12 @@
     clippy::unreachable
 )]
 //! SDD 规格对照（特性 002）：把 `docs/标准.md` 的章节条款转成可执行断言。
-//!
-//! // SPEC-MAP: S-1 | 1. 定位 | assert_positioning
-//! // SPEC-MAP: S-2 | 2. 契约标准 | assert_contract
-//! // SPEC-MAP: S-3 | 3. 实现方义务 | assert_impl_duties
-//! // SPEC-MAP: S-4 | 4. 消费方义务 | assert_consumer_duties
-//! // SPEC-MAP: S-5 | 5. 验收 | assert_acceptance
+
+// SPEC-MAP: S-1 | 1. 定位 | assert_positioning
+// SPEC-MAP: S-2 | 2. 契约标准 | assert_contract
+// SPEC-MAP: S-3 | 3. 实现方义务 | assert_impl_duties
+// SPEC-MAP: S-4 | 4. 消费方义务 | assert_consumer_duties
+// SPEC-MAP: S-5 | 5. 验收 | assert_acceptance
 
 use std::sync::atomic::{AtomicU64, Ordering};
 

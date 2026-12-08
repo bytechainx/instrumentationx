@@ -62,7 +62,7 @@ fn consumer_can_inject_any_implementation_through_dyn() {
 #[test]
 fn trait_object_can_be_shared_across_threads() {
     let counter = Arc::new(CountingInstrumentation::default());
-    let shared: Arc<dyn Instrumentation> = counter.clone();
+    let shared: Arc<dyn Instrumentation> = Arc::<CountingInstrumentation>::clone(&counter);
 
     let workers: Vec<_> = (0..4)
         .map(|worker| {

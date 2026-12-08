@@ -53,7 +53,7 @@ mod cover {
     }
 
     /// 登记一次真实执行。清单外的 `(类别, id)` 立即 panic，防止调用点与清单漂移。
-    pub fn hit(kind: &'static str, id: &'static str) {
+    pub(super) fn hit(kind: &'static str, id: &'static str) {
         assert!(
             super::E2E_MANIFEST
                 .iter()
@@ -64,7 +64,7 @@ mod cover {
     }
 
     /// 已登记的执行集合（收尾断言用）。
-    pub fn executed() -> BTreeSet<(&'static str, &'static str)> {
+    pub(super) fn executed() -> BTreeSet<(&'static str, &'static str)> {
         log().lock().expect("覆盖登记表锁中毒").clone()
     }
 }
@@ -125,6 +125,12 @@ impl Instrumentation for Counting {
 
 fn assert_send_sync<T: Send + Sync + ?Sized>() {}
 
+fn drive_generic<I: Instrumentation>(instrumentation: &I) {
+    instrumentation.record_retry("db.query", 7);
+    instrumentation.record_circuit_open("db.query");
+    instrumentation.record_circuit_close("db.query");
+}
+
 /// 单一驱动用例：保证阶段顺序与覆盖断言在同一个进程内完成。
 #[test]
 fn e2e_instrumentation_all_public_api() {
@@ -136,12 +142,6 @@ fn e2e_instrumentation_all_public_api() {
     assert_send_sync::<Counting>();
 
     // —— 消费者路径 1：泛型单态（编译期分发），crate 外实现 + crate 外调用 ——
-    fn drive_generic<I: Instrumentation>(instrumentation: &I) {
-        instrumentation.record_retry("db.query", 7);
-        instrumentation.record_circuit_open("db.query");
-        instrumentation.record_circuit_close("db.query");
-    }
-
     let generic = Counting::default();
     hit("fn", "Instrumentation::record_retry");
     hit("fn", "Instrumentation::record_circuit_open");

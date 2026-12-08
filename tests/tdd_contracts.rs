@@ -8,10 +8,10 @@
 //!
 //! 逐公开入口的先红后绿：下表每个入口先在变异副本上观测红、再在本树观测绿；
 //! 红绿过程见 PR 描述（变异描述 + 复现命令）。
-//!
-//! // TDD-PROBE: Instrumentation::record_retry | 变异：计数恒不递增 | 红=record_retry_counts | 绿=record_retry_counts
-//! // TDD-PROBE: Instrumentation::record_circuit_open | 变异：open 计入 close 计数 | 红=record_circuit_open_counts | 绿=record_circuit_open_counts
-//! // TDD-PROBE: Instrumentation::record_circuit_close | 变异：close 计数恒为 0 | 红=record_circuit_close_counts | 绿=record_circuit_close_counts
+
+// TDD-PROBE: Instrumentation::record_retry | 变异：计数恒不递增 | 红=record_retry_counts | 绿=record_retry_counts
+// TDD-PROBE: Instrumentation::record_circuit_open | 变异：open 计入 close 计数 | 红=record_circuit_open_counts | 绿=record_circuit_open_counts
+// TDD-PROBE: Instrumentation::record_circuit_close | 变异：close 计数恒为 0 | 红=record_circuit_close_counts | 绿=record_circuit_close_counts
 
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
@@ -77,7 +77,7 @@ fn record_circuit_close_counts() {
 #[test]
 fn methods_are_independent_across_threads() {
     let r = Arc::new(Recorder::default());
-    let shared: Arc<dyn Instrumentation> = r.clone();
+    let shared: Arc<dyn Instrumentation> = Arc::<Recorder>::clone(&r);
     let worker = std::thread::spawn(move || {
         shared.record_retry("worker.op", 7);
     });

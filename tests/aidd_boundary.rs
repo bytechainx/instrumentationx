@@ -7,13 +7,13 @@
 //! AIDD 对抗 / 边界用例（特性 002）。
 //!
 //! 候选由 AI 生成，逐条人工复核后仅保留「结论=保留」项；丢弃项登记于 PR 描述。
-//!
-//! // AIDD: op 含控制字符与换行 | 来源=AI | 复核=ZoneCNH/2026-09-22 | 依据=标准.md §3 防日志注入 | 结论=保留
-//! // AIDD: op 超长（10 万字符） | 来源=AI | 复核=ZoneCNH/2026-09-22 | 依据=标准.md §3 长度限制义务 | 结论=保留
-//! // AIDD: attempt 取 u32::MAX | 来源=AI | 复核=ZoneCNH/2026-09-22 | 依据=标准.md §2 实现方不得假设起点 | 结论=保留
-//! // AIDD: 空字符串 op | 来源=AI | 复核=ZoneCNH/2026-09-22 | 依据=契约不禁止空 op | 结论=保留
-//! // AIDD: 多线程并发调用三方法 | 来源=AI | 复核=ZoneCNH/2026-09-22 | 依据=标准.md §3 Send+Sync | 结论=保留
-//! // AIDD: Unicode 与组合字符 op | 来源=AI | 复核=ZoneCNH/2026-09-22 | 依据=标准.md §3 清理义务 | 结论=保留
+
+// AIDD: op 含控制字符与换行 | 来源=AI | 复核=ZoneCNH/2026-09-22 | 依据=标准.md §3 防日志注入 | 结论=保留
+// AIDD: op 超长（10 万字符） | 来源=AI | 复核=ZoneCNH/2026-09-22 | 依据=标准.md §3 长度限制义务 | 结论=保留
+// AIDD: attempt 取 u32::MAX | 来源=AI | 复核=ZoneCNH/2026-09-22 | 依据=标准.md §2 实现方不得假设起点 | 结论=保留
+// AIDD: 空字符串 op | 来源=AI | 复核=ZoneCNH/2026-09-22 | 依据=契约不禁止空 op | 结论=保留
+// AIDD: 多线程并发调用三方法 | 来源=AI | 复核=ZoneCNH/2026-09-22 | 依据=标准.md §3 Send+Sync | 结论=保留
+// AIDD: Unicode 与组合字符 op | 来源=AI | 复核=ZoneCNH/2026-09-22 | 依据=标准.md §3 清理义务 | 结论=保留
 
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
@@ -84,7 +84,7 @@ fn concurrent_calls_across_threads() {
     let s = Arc::new(Sink::default());
     let mut workers = Vec::new();
     for _ in 0..8 {
-        let shared: Arc<dyn Instrumentation> = s.clone();
+        let shared: Arc<dyn Instrumentation> = Arc::<Sink>::clone(&s);
         workers.push(std::thread::spawn(move || {
             for _ in 0..100 {
                 shared.record_retry("op", 1);
