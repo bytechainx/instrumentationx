@@ -1,6 +1,6 @@
 [package]
 name = "instrumentationx"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.70"
 description = "可观测性注入点契约：单一对象安全 trait Instrumentation，零依赖，用于解耦观测实现与观测消费方"

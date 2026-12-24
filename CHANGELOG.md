@@ -14,6 +14,13 @@
   `tests/sdd_spec.rs`（`docs/标准.md` 章节条款的可执行断言）、
   `tests/aidd_boundary.rs`（AI 生成并经复核的对抗 / 边界用例）；补 `docs/标准.md`
 
+## [0.1.1] - 2026-12-24
+
+### 维护
+
+- 对齐 BeautifulRust lint 基线，补充实现侧 checklist 复核（`343322e`、`0130432`）。
+- 升级 CI 模板与 Rust CI 镜像；保持零依赖的 `Instrumentation` 契约。
+
 ## [0.1.0] - 2026-09-21
 
 ### 新增
