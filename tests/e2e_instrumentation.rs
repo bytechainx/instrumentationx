@@ -1,9 +1,4 @@
-#![allow(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unreachable
-)]
+#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unreachable)]
 //! E2E（instrumentationx）：在**进程内**端到端执行 `Instrumentation` 的**全部**公开接口。
 //!
 //! 本仓是共享契约仓（单一对象安全 trait，零依赖，无外部真服务），因此 E2E 的
@@ -110,8 +105,7 @@ struct Counting {
 impl Instrumentation for Counting {
     fn record_retry(&self, _op: &str, attempt: u32) {
         self.retries.fetch_add(1, Ordering::Relaxed);
-        self.last_attempt
-            .store(u64::from(attempt), Ordering::Relaxed);
+        self.last_attempt.store(u64::from(attempt), Ordering::Relaxed);
     }
 
     fn record_circuit_open(&self, _op: &str) {
