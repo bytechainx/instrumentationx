@@ -1,9 +1,4 @@
-#![allow(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unreachable
-)]
+#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unreachable)]
 
 //! 公共 API 表面：`instrumentationx::Instrumentation` 可从 crate 外导入、
 //! 对象安全、`Send + Sync`，且能作为 trait object 在多线程间共享。
@@ -26,8 +21,7 @@ struct CountingInstrumentation {
 impl Instrumentation for CountingInstrumentation {
     fn record_retry(&self, _op: &str, attempt: u32) {
         self.retries.fetch_add(1, Ordering::Relaxed);
-        self.last_attempt
-            .store(u64::from(attempt), Ordering::Relaxed);
+        self.last_attempt.store(u64::from(attempt), Ordering::Relaxed);
     }
     fn record_circuit_open(&self, _op: &str) {
         self.opens.fetch_add(1, Ordering::Relaxed);

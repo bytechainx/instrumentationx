@@ -1,9 +1,4 @@
-#![allow(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unreachable
-)]
+#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unreachable)]
 //! TDD 行为契约（特性 002）。
 //!
 //! 逐公开入口的先红后绿：下表每个入口先在变异副本上观测红、再在本树观测绿；
@@ -30,8 +25,7 @@ struct Recorder {
 impl Instrumentation for Recorder {
     fn record_retry(&self, _op: &str, attempt: u32) {
         self.retries.fetch_add(1, Ordering::Relaxed);
-        self.last_attempt
-            .store(u64::from(attempt), Ordering::Relaxed);
+        self.last_attempt.store(u64::from(attempt), Ordering::Relaxed);
     }
     fn record_circuit_open(&self, _op: &str) {
         self.opens.fetch_add(1, Ordering::Relaxed);
@@ -48,11 +42,7 @@ fn record_retry_counts() {
     dyn_ref.record_retry("db.query", 1);
     dyn_ref.record_retry("db.query", 2);
     assert_eq!(r.retries.load(Ordering::Relaxed), 2, "重试计数应递增");
-    assert_eq!(
-        r.last_attempt.load(Ordering::Relaxed),
-        2,
-        "应透传最后一次 attempt"
-    );
+    assert_eq!(r.last_attempt.load(Ordering::Relaxed), 2, "应透传最后一次 attempt");
 }
 
 #[test]

@@ -1,9 +1,4 @@
-#![allow(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unreachable
-)]
+#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unreachable)]
 //! SDD 规格对照（特性 002）：把 `docs/标准.md` 的章节条款转成可执行断言。
 
 // SPEC-MAP: S-1 | 1. 定位 | assert_positioning
@@ -42,8 +37,7 @@ fn assert_contract() {
     impl Instrumentation for Triple {
         fn record_retry(&self, _op: &str, attempt: u32) {
             self.retries.fetch_add(1, Ordering::Relaxed);
-            self.first_attempt
-                .store(u64::from(attempt), Ordering::Relaxed);
+            self.first_attempt.store(u64::from(attempt), Ordering::Relaxed);
         }
         fn record_circuit_open(&self, _op: &str) {
             self.opens.fetch_add(1, Ordering::Relaxed);
@@ -65,13 +59,7 @@ fn assert_contract() {
     // 一次迁移只记一次。
     dyn_ref.record_circuit_open("op");
     dyn_ref.record_circuit_close("op");
-    assert_eq!(
-        (
-            t.opens.load(Ordering::Relaxed),
-            t.closes.load(Ordering::Relaxed)
-        ),
-        (1, 1)
-    );
+    assert_eq!((t.opens.load(Ordering::Relaxed), t.closes.load(Ordering::Relaxed)), (1, 1));
 }
 
 /// S-3：实现方义务的可执行面——`record_*` 不 panic（含不可信 op 输入）且不阻塞契约

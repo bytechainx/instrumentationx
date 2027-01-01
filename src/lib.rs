@@ -11,12 +11,7 @@
 
 #![cfg_attr(
     test,
-    allow(
-        clippy::unwrap_used,
-        clippy::expect_used,
-        clippy::panic,
-        clippy::unreachable
-    )
+    allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unreachable)
 )]
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
@@ -78,8 +73,7 @@ mod tests {
     impl Instrumentation for Counter {
         fn record_retry(&self, _op: &str, attempt: u32) {
             self.retries.fetch_add(1, Ordering::Relaxed);
-            self.last_attempt
-                .store(u64::from(attempt), Ordering::Relaxed);
+            self.last_attempt.store(u64::from(attempt), Ordering::Relaxed);
         }
         fn record_circuit_open(&self, _op: &str) {
             self.opens.fetch_add(1, Ordering::Relaxed);
